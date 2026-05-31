@@ -26,7 +26,7 @@
             line-height: 1.6;
         }
 
-        /* Header / Navigation */
+        /* Navigation */
         header {
             padding: 2rem;
             display: flex;
@@ -55,12 +55,48 @@
             color: var(--text-gray);
         }
 
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Sections Générales */
+        section {
+            max-width: 1100px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        h2.section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
         /* Hero Section */
         .hero {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
             text-align: center;
+            margin-top: 4rem;
         }
 
         .hero h2 {
@@ -80,17 +116,11 @@
         .hero p {
             font-size: 1.2rem;
             color: var(--text-gray);
-            max-width: 700px;
+            max-width: 750px;
             margin: 2rem auto;
         }
 
         /* Services / Tarifs */
-        .services {
-            max-width: 1000px;
-            margin: 0 auto padding;
-            padding: 2rem;
-        }
-
         .card {
             background-color: var(--bg-card);
             border-left: 4px solid var(--gold);
@@ -133,10 +163,101 @@
             font-weight: normal;
         }
 
+        /* Section Actualités */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: border-color 0.3s;
+        }
+
+        .news-card:hover {
+            border-color: var(--gold);
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .news-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .news-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Section FAQ (Accordeon) */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--bg-card);
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.2rem;
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question::after {
+            content: '+';
+            color: var(--gold);
+            font-size: 1.4rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.2rem;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.2rem 1.5rem 1.2rem;
+        }
+
         /* Bouton Contact */
         .cta-container {
             text-align: center;
-            margin: 4rem 0;
+            margin: 5rem 0;
         }
 
         .btn-contact {
@@ -157,7 +278,7 @@
             background-color: #dfb76c;
         }
 
-        /* Footer / Infos de contact */
+        /* Footer */
         footer {
             background-color: #060b12;
             padding: 4rem 2rem;
@@ -167,11 +288,10 @@
 
         .footer-grid {
             max-width: 800px;
-            margin: 0 auto grid;
+            margin: 0 auto 3rem auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 2rem;
-            margin-bottom: 3rem;
         }
 
         .footer-info h4 {
@@ -188,10 +308,6 @@
             font-size: 0.95rem;
         }
 
-        .footer-info a:hover {
-            color: var(--white);
-        }
-
         .slogan-footer {
             font-style: italic;
             color: var(--gold);
@@ -199,13 +315,15 @@
             opacity: 0.8;
         }
 
-        /* Responsive pour les téléphones */
+        /* Responsive */
         @media (max-width: 768px) {
             .hero h2 { font-size: 2rem; }
             .hero h2 .highlight { font-size: 2.3rem; }
             .card { flex-direction: column; text-align: center; }
             .card-price { text-align: center; margin-top: 1.5rem; }
             header { flex-direction: column; gap: 1rem; text-align: center; }
+            nav { margin-top: 1rem; }
+            nav a { margin: 0 0.7rem; }
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -217,39 +335,99 @@
             <h1>Lex<span>Habitat</span></h1>
             <div class="logo-sub">Accompagnement Juridique Locatif</div>
         </div>
+        <nav>
+            <a href="#services">Nos Services</a>
+            <a href="#actualites">Actualités</a>
+            <a href="#faq">Questions Fréquentes</a>
+        </nav>
     </header>
 
+    <!-- Accueil -->
     <section class="hero">
         <h2>Vos droits. <span class="highlight">Vos courriers.</span> Votre sérénité.</h2>
         <p>Rédaction sur-mesure et accompagnement personnalisé dans vos litiges locatifs — sans les honoraires d'un cabinet d'avocats. Que vous soyez propriétaire ou locataire, bénéficiez de démarches simplifiées et adaptées à votre situation.</p>
     </section>
 
-    <section class="services">
+    <!-- Services -->
+    <section id="services">
+        <h2 class="section-title">Nos Prestations & Tarifs</h2>
         <div class="card">
             <div class="card-info">
                 <h3>1. Courrier sur mesure</h3>
-                <p>Mise en demeure, contestation, résiliation. Une réponse juridique ferme et adaptée.</p>
+                <p>Mise en demeure, contestation de charges, résiliation de bail. Une réponse ferme, légale et adaptée.</p>
             </div>
             <div class="card-price">49€ <span>/ courrier</span></div>
         </div>
-
         <div class="card">
             <div class="card-info">
                 <h3>2. Pack Dossier Locatif</h3>
-                <p>Guide complet + modèles indispensables pour gérer et résoudre tous vos litiges de façon autonome.</p>
+                <p>Guide complet + modèles indispensables pour gérer, documenter et résoudre vos litiges de façon autonome.</p>
             </div>
             <div class="card-price">40€ <span>/ pack</span></div>
         </div>
-
         <div class="card">
             <div class="card-info">
                 <h3>3. Session Orientation</h3>
-                <p>30 minutes d'échange pour clarifier votre situation, comprendre vos droits et définir la marche à suivre.</p>
+                <p>30 minutes d'échange téléphonique pour clarifier votre situation, faire valoir vos droits et définir la marche à suivre.</p>
             </div>
             <div class="card-price">39€ <span>/ session</span></div>
         </div>
     </section>
 
+    <!-- Actualités -->
+    <section id="actualites">
+        <h2 class="section-title">Actualités Immobilières</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <span class="news-date">Mai 2026</span>
+                <h3>Passoires thermiques : Le calendrier des interdictions</h3>
+                <p>Le point sur le calendrier de la loi Climat et Résilience. Propriétaires bailleurs, découvrez vos obligations de rénovation énergétique pour éviter le gel ou l'interdiction de mise en location de vos biens classés G, F ou E.</p>
+            </div>
+            <div class="news-card">
+                <span class="news-date">Avril 2026</span>
+                <h3>Encadrement des loyers : Ce qu'il faut surveiller</h3>
+                <p>De nouvelles agglomérations appliquent le dispositif d'encadrement renforcé. Locataires, vérifiez si votre loyer respecte l'indice de référence. Propriétaires, apprenez à calculer correctement votre complément de loyer légal.</p>
+            </div>
+            <div class="news-card">
+                <span class="news-date">Mars 2026</span>
+                <h3>Litige sur le dépôt de garantie : Quels sont les délais ?</h3>
+                <p>Le propriétaire dispose d'un à deux mois maximum pour restituer la caution après l'état des lieux de sortie. En cas de retard non justifié, des pénalités de 10% par mois de retard s'appliquent. LexHabitat vous aide à formuler votre réclamation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2 class="section-title">Questions Fréquentes (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">Proposez-vous les services d'un avocat ?</button>
+                <div class="faq-answer">
+                    <p>Non, LexHabitat est un service d'accompagnement et de rédaction de courriers juridiques et administratifs. Nous ne vous représentons pas au tribunal et nous ne donnons pas de consultations d'avocats. Notre but est de régler vos litiges à l'amiable, rapidement et à moindre coût, sans avoir besoin d'engager des frais de cabinet.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Comment fonctionne l'accompagnement personnalisé ?</button>
+                <div class="faq-answer">
+                    <p>C'est très simple : vous nous contactez par email en exposant votre situation. Nous analysons vos documents (bail, états des lieux, relances) et nous rédigeons pour vous le courrier juridique adéquat (mise en demeure, contestation de charges, etc.) prêt à être envoyé à votre propriétaire ou locataire.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Mon locataire ne paie plus son loyer, que faire ?</button>
+                <div class="faq-answer">
+                    <p>La réactivité est la clé. Dès le premier mois d'impayé, il faut lui envoyer une mise en demeure formelle de régler sa dette. LexHabitat rédige ce courrier pour vous afin de poser un cadre légal strict avant d'envisager des procédures plus lourdes ou de faire jouer les assurances de garantie.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Quels sont vos délais de traitement ?</button>
+                <div class="faq-answer">
+                    <p>Après validation de votre demande et réception de vos éléments, vos courriers personnalisés ou vos packs vous sont envoyés par email sous 48 heures ouvrées.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bouton Contact -->
     <div class="cta-container">
         <a href="mailto:lexxhabitat@gmail.com?subject=Demande de contact LexHabitat" class="btn-contact">Prendre Contact</a>
     </div>
@@ -258,7 +436,7 @@
         <div class="footer-grid">
             <div class="footer-info">
                 <h4>Contact</h4>
-                <p>Email : <a href="mailto:lexxhabitat@gmail.com">lexxhabitat@gmail.com</a></p>
+                <p>Email : <a href="mailto:lexxhabitat@gmail.com" style="color: var(--text-gray);">lexxhabitat@gmail.com</a></p>
                 <p>Web : lexxhabitat.fr</p>
             </div>
             <div class="footer-info">
@@ -269,5 +447,29 @@
         <p class="slogan-footer">« Vos droits, votre tranquillité. »</p>
     </footer>
 
+    <!-- Script pour faire fonctionner la FAQ cliquable -->
+    <script>
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    answer.style.maxHeight = null;
+                } else {
+                    // Fermer les autres questions ouvertes
+                    document.querySelectorAll('.faq-item').forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
 </body>
 </html>
