@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexHabitat — Accompagnement Juridique Locatif</title>
+    <style>
+        :root {
+            --bg-dark: #0b131f;
+            --bg-card: #111c2c;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --text-gray: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Header / Navigation */
+        header {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .logo-area h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-gray);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+        }
+
+        .hero h2 .highlight {
+            color: var(--gold);
+            font-style: italic;
+            display: block;
+            font-size: 3.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        /* Services / Tarifs */
+        .services {
+            max-width: 1000px;
+            margin: 0 auto padding;
+            padding: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+        }
+
+        .card-info h3 {
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .card-price {
+            text-align: right;
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        .card-price span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-weight: normal;
+        }
+
+        /* Bouton Contact */
+        .cta-container {
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .btn-contact {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-contact:hover {
+            background-color: #dfb76c;
+        }
+
+        /* Footer / Infos de contact */
+        footer {
+            background-color: #060b12;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .footer-grid {
+            max-width: 800px;
+            margin: 0 auto grid;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-info h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-info p, .footer-info a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-info a:hover {
+            color: var(--white);
+        }
+
+        .slogan-footer {
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive pour les téléphones */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .hero h2 .highlight { font-size: 2.3rem; }
+            .card { flex-direction: column; text-align: center; }
+            .card-price { text-align: center; margin-top: 1.5rem; }
+            header { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>Lex<span>Habitat</span></h1>
+            <div class="logo-sub">Accompagnement Juridique Locatif</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Vos droits. <span class="highlight">Vos courriers.</span> Votre sérénité.</h2>
+        <p>Rédaction sur-mesure et accompagnement personnalisé dans vos litiges locatifs — sans les honoraires d'un cabinet d'avocats. Que vous soyez propriétaire ou locataire, bénéficiez de démarches simplifiées et adaptées à votre situation.</p>
+    </section>
+
+    <section class="services">
+        <div class="card">
+            <div class="card-info">
+                <h3>1. Courrier sur mesure</h3>
+                <p>Mise en demeure, contestation, résiliation. Une réponse juridique ferme et adaptée.</p>
+            </div>
+            <div class="card-price">49€ <span>/ courrier</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>2. Pack Dossier Locatif</h3>
+                <p>Guide complet + modèles indispensables pour gérer et résoudre tous vos litiges de façon autonome.</p>
+            </div>
+            <div class="card-price">40€ <span>/ pack</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <h3>3. Session Orientation</h3>
+                <p>30 minutes d'échange pour clarifier votre situation, comprendre vos droits et définir la marche à suivre.</p>
+            </div>
+            <div class="card-price">39€ <span>/ session</span></div>
+        </div>
+    </section>
+
+    <div class="cta-container">
+        <a href="mailto:lexxhabitat@gmail.com?subject=Demande de contact LexHabitat" class="btn-contact">Prendre Contact</a>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Contact</h4>
+                <p>Email : <a href="mailto:lexxhabitat@gmail.com">lexxhabitat@gmail.com</a></p>
+                <p>Web : lexxhabitat.fr</p>
+            </div>
+            <div class="footer-info">
+                <h4>Réseaux Sociaux</h4>
+                <p>TikTok • Instagram<br>LinkedIn • Facebook<br><strong>@lexhabitat</strong></p>
+            </div>
+        </div>
+        <p class="slogan-footer">« Vos droits, votre tranquillité. »</p>
+    </footer>
+
+</body>
+</html>
